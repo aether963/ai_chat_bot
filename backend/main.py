@@ -175,6 +175,9 @@ async def chat(request: ChatRequest):
                 if metadata.get("langgraph_node") != "chat_node":
                     continue
 
+                if "query_rewrite" in metadata.get("tags", []):
+                    continue
+
                 content = message_chunk.content
 
                 if isinstance(content, str) and content:
